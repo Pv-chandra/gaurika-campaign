@@ -380,7 +380,7 @@ img {
 }
 
 /* =========================================
-   EXPERIENCE
+   EXPERIENCE - UPDATED CARD DESIGN
 ========================================= */
 
 .experience {
@@ -399,45 +399,80 @@ img {
 .roles-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
-  max-width: 850px;
+  gap: 24px;
+  max-width: 1000px;
   margin: auto;
   text-align: left;
+  align-items: stretch;
 }
 
 .role-card {
-  min-height: 130px;
+  min-width: 0;
+  min-height: 260px;
+  height: 100%;
+  box-sizing: border-box;
   background: var(--cream);
   border: 2px solid var(--black);
-  padding: 25px;
+  padding: 42px 28px 28px;
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: 5px 5px 0 var(--black);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  box-shadow: 6px 6px 0 var(--black);
+  border-radius: 3px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 9px 12px 0 var(--black);
 }
 
 .role-number {
   position: absolute;
-  top: 12px;
-  left: 15px;
-  font-size: 10px;
+  top: 15px;
+  left: 20px;
+  font-size: 11px;
   font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .role-card h3 {
+  width: 100%;
   font-family: 'Anton', sans-serif;
-  font-size: clamp(20px, 3vw, 29px);
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.2;
   font-weight: 400;
-  margin: 15px 0 0;
-  overflow-wrap: anywhere;
+  margin: 8px 0 14px;
+  padding-right: 25px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.role-description {
+  width: 100%;
+  max-width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+  opacity: .88;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .role-star {
-  font-size: 35px;
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  font-size: 24px;
   color: var(--orange);
   flex-shrink: 0;
+  pointer-events: none;
 }
 
 /* =========================================
@@ -676,6 +711,18 @@ img {
   .moment-photo img {
     height: 280px;
   }
+
+  .roles-grid {
+    gap: 18px;
+  }
+
+  .role-card {
+    padding: 42px 23px 25px;
+  }
+
+  .role-description {
+    font-size: 13px;
+  }
 }
 
 /* =========================================
@@ -762,6 +809,25 @@ img {
 
   .photo-blue {
     margin-top: 0;
+  }
+
+  .roles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .role-card {
+    min-height: 260px;
+    padding: 42px 20px 23px;
+  }
+
+  .role-card h3 {
+    font-size: 23px;
+  }
+
+  .role-description {
+    font-size: 13px;
+    line-height: 1.75;
   }
 }
 
@@ -906,22 +972,36 @@ img {
     font-size: 11px;
   }
 
+  /* EXPERIENCE CARDS - MOBILE */
+
   .roles-grid {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 20px;
+    width: 100%;
   }
 
   .role-card {
-    min-height: 105px;
-    padding: 22px;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 43px 24px 25px;
   }
 
   .role-card h3 {
-    font-size: 23px;
+    font-size: 25px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .role-description {
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .role-star {
-    font-size: 28px;
+    font-size: 22px;
+    top: 13px;
+    right: 15px;
   }
 
   .manifesto h2 {
@@ -1039,8 +1119,17 @@ img {
     height: 320px;
   }
 
+  .role-card {
+    padding: 42px 19px 23px;
+  }
+
   .role-card h3 {
-    font-size: 20px;
+    font-size: 22px;
+  }
+
+  .role-description {
+    font-size: 12px;
+    line-height: 1.75;
   }
 
   .yes-button {
@@ -1067,17 +1156,4 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-}
-
-.role-description {
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 14px;
-  max-width: 95%;
-  opacity: 0.85;
-}
-
-.role-card {
-  height: auto;
-  min-height: 220px;
 }
