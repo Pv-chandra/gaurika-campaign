@@ -28,10 +28,26 @@ const moments = [
 ];
 
 const roles = [
-  "Class Representative",
-  "Nirvana Member",
-  "Mark8inc Member",
-  "Organising Committee",
+  {
+    title: "Class Representative",
+    description:
+      "Standing strong for Division D since Day 1. A consistent voice for my division and a trusted point of contact for faculty.",
+  },
+  {
+    title: "Nirvana Member",
+    description:
+      "From Chaturthi Collection to Garba Workshops, making sure everyone feels included. Bringing people together through the beauty of dance and participation.",
+  },
+  {
+    title: "Mark8inc Member",
+    description:
+      "Taking the stage as an anchor, driving conversions and serving as the SPOC for the Fireside Chat.",
+  },
+  {
+    title: "Magnus 2.0 – Organising Committee",
+    description:
+      "Driving operational execution and coordinating across clubs and committees. Connecting people, streamlining collaboration and bringing the campus together.",
+  },
 ];
 
 const confettiPieces = Array.from({ length: 55 }, (_, index) => ({
@@ -273,9 +289,10 @@ function App() {
 
           <div className="roles-grid">
             {roles.map((role, index) => (
-              <div className="role-card" key={role}>
+              <div className="role-card" key={role.title}>
                 <span className="role-number">0{index + 1}</span>
-                <h3>{role}</h3>
+                <h3>{role.title}</h3>
+                <p className="role-description">{role.description}</p>
                 <span className="role-star">✳</span>
               </div>
             ))}
