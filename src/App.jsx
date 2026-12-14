@@ -20,7 +20,7 @@ const moments = [
   },
   {
     image: "/images/gaurika-2.jpeg",
-    label: "DANCE TUOTR",
+    label: "DANCE TUTOR",
     note: "Bringing the energy to the dance floor.",
     sticker: "GARBA MODE!",
     className: "photo-blue",
