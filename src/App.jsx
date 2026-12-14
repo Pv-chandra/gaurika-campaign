@@ -5,22 +5,22 @@ import "./Animations.css";
 
 const moments = [
   {
-    image: "/images/gaurika-2.jpeg",
-    label: "THE CAMPUS ANCHOR",
+    image: "/images/gaurika-4.jpeg",
+    label: "ANCHORING",
     note: "Taking the mic and owning the moment.",
     sticker: "ON THE MIC!",
     className: "photo-pink",
   },
   {
     image: "/images/gaurika-3.jpeg",
-    label: "THE VOICE BEHIND THE EVENT",
+    label: "ORGANISING & RUNNING AROUND FOR EVENTS",
     note: "Bringing people and moments together.",
     sticker: "MIC CHECK!",
     className: "photo-yellow",
   },
   {
-    image: "/images/gaurika-4.jpeg",
-    label: "GARBA VIBES",
+    image: "/images/gaurika-2.jpeg",
+    label: "DANCE TUOTR",
     note: "Bringing the energy to the dance floor.",
     sticker: "GARBA MODE!",
     className: "photo-blue",
