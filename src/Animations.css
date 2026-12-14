@@ -1,0 +1,331 @@
+
+/* =========================================
+   GAURIKA CAMPAIGN - ANIMATIONS
+========================================= */
+
+/* HERO ENTRANCE */
+
+.hero-enter {
+  animation: heroTextEntrance 0.9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.hero-photo-enter {
+  animation: heroPhotoEntrance 1.1s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: 0.2s;
+}
+
+@keyframes heroTextEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroPhotoEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* FLOATING DECORATIONS */
+
+.hero-sun {
+  animation: gentleSpin 18s linear infinite;
+  transform-origin: center;
+}
+
+.hero-sticker {
+  animation: stickerFloat 3.5s ease-in-out infinite;
+}
+
+.sparkle-one {
+  animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.sparkle-two {
+  animation: sparkle 3s ease-in-out infinite 0.7s;
+}
+
+@keyframes gentleSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .65;
+    scale: .8;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+/* SCROLL REVEALS */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PHOTO CARD INTERACTIONS */
+
+.moment-card {
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.moment-card:hover {
+  transform: translateY(-10px) rotate(0deg);
+  box-shadow: 12px 14px 0 var(--black);
+}
+
+.moment-photo img {
+  transition: transform .5s ease;
+}
+
+.moment-card:hover .moment-photo img {
+  transform: scale(1.045);
+}
+
+.moment-sticker {
+  transition: transform .3s ease;
+}
+
+.moment-card:hover .moment-sticker {
+  transform: rotate(-5deg) scale(1.08);
+}
+
+/* EXPERIENCE CARDS */
+
+.role-card {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 9px 10px 0 var(--black);
+}
+
+.role-star {
+  transition: transform .5s ease;
+}
+
+.role-card:hover .role-star {
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* BUTTON INTERACTIONS */
+
+.nav-cta,
+.primary-button,
+.yes-button,
+.no-button {
+  transition:
+    transform .25s ease,
+    background-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 0 var(--black);
+}
+
+.primary-button:hover {
+  box-shadow: 0 6px 0 var(--black);
+}
+
+.yes-button:hover {
+  box-shadow: 0 7px 0 var(--black);
+}
+
+/* SUCCESS SCREEN */
+
+.success-screen {
+  position: relative;
+  isolation: isolate;
+}
+
+.success-screen > :not(.confetti-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+.success-star {
+  animation: successSpin 6s linear infinite, successPop .7s ease both;
+}
+
+.final-sticker {
+  animation: stickerCelebrate 1s ease both;
+  animation-delay: .25s;
+}
+
+@keyframes successSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes successPop {
+  from {
+    opacity: 0;
+    scale: .3;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes stickerCelebrate {
+  0% {
+    opacity: 0;
+    transform: rotate(-20deg) scale(.4);
+  }
+
+  70% {
+    transform: rotate(5deg) scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+/* CONFETTI */
+
+.confetti-layer {
+  position: absolute;
+  inset: -20px -10px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: confettiFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+
+.confetti-piece:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.confetti-piece:nth-child(3n + 1) {
+  width: 6px;
+  height: 19px;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(650px) rotate(720deg);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-photo-enter,
+  .hero-sun,
+  .hero-sticker,
+  .sparkle-one,
+  .sparkle-two,
+  .success-star,
+  .final-sticker,
+  .confetti-piece {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .moment-card,
+  .moment-photo img,
+  .role-card,
+  .role-star {
+    transition: none;
+  }
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 550px) {
+  .moment-card:hover {
+    transform: none;
+    box-shadow: 7px 7px 0 var(--black);
+  }
+
+  .moment-card:hover .moment-photo img {
+    transform: none;
+  }
+
+  .role-card:hover {
+    transform: none;
+    box-shadow: 5px 5px 0 var(--black);
+  }
+}
